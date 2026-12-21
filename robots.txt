@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shreyjais02.github.io/shreyash-space/sitemap.xml

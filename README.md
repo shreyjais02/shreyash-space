@@ -1,35 +1,74 @@
-# Portfolio Website
+# Shreyash Jaiswal — Portfolio
 
-A simple static portfolio (plain HTML/CSS/JS, no build step) that works on GitHub Pages.
+A fast, static portfolio in a Swiss-typography style. Plain HTML, CSS and a little JavaScript. There is no build step and no dependencies.
 
-## Editing your content
+Live site: https://shreyjais02.github.io/shreyash-space/
 
-Open [`content.js`](content.js). All text, links, jobs, projects, skills and certifications live there. Save the file and refresh the page.
+## Editing the content
 
-- Add a project: copy a `{ ... }` block inside `projects` and edit it.
-- Add a project link: fill in the `link: ""` field. Empty links are hidden.
-- Update your resume: replace the PDF and keep `resume` in `content.js` pointing to its filename.
+Everything is written directly in [`index.html`](index.html). Open it and change the text.
 
-## Preview locally
+| To change | Look for |
+|---|---|
+| Hero line, focus, currently | `<section class="hero">` |
+| "Who I am / What I've done / What I'm after" | `<section class="skim">` |
+| Headline numbers | `<section class="stats">` |
+| A job | an `<article class="it">` inside `id="experience"` (copy one and edit it) |
+| A project | an `<article class="it">` inside `id="projects"` |
+| Skills | `<div class="sk">` |
+| Email, LinkedIn, GitHub | `id="contact"` (and the `sameAs` list in the JSON-LD block at the top) |
 
-Double-click `index.html`, or run `python -m http.server` in this folder and open http://localhost:8000.
+### Adding a project link later
 
-## Host on GitHub Pages
+Inside the project's `<article>`, add this after the `<p class="tags">` line:
 
-1. Create a repository on GitHub (for a root URL, name it `<your-username>.github.io`).
-2. Push these files to the `main` branch.
-3. Go to **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
-4. Your site will be live at `https://<your-username>.github.io/` in a minute or two.
+```html
+<p class="stack"><a href="https://github.com/you/repo" target="_blank" rel="noopener">View on GitHub &#8599;</a></p>
+```
 
-## Customising the look
+### Adding your photo
 
-Colors and fonts are CSS variables at the top of [`assets/style.css`](assets/style.css).
+Save a portrait as `assets/portrait.jpg` (about 480 × 600, portrait orientation). It appears automatically in the About section as a black-and-white image. Until the file exists, the slot stays hidden.
+
+### Updating the résumé
+
+Replace `Shreyash Jaiswal Resume.pdf` with the new file and keep the same name. If you rename it, update the three `href="Shreyash%20Jaiswal%20Resume.pdf"` links (spaces are written as `%20`).
+
+## Changing the look
+
+Colours, fonts and spacing are variables at the top of [`assets/style.css`](assets/style.css).
+
+## Print / Save as PDF
+
+Press `Ctrl+P` (or `Cmd+P`) and choose **Save as PDF**. A print stylesheet hides the navigation and produces a clean A4 version of the site.
+
+## Hosting on GitHub Pages
+
+1. Push these files to the `main` branch.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
+4. After a minute or two the site is live at `https://shreyjais02.github.io/shreyash-space/`.
+
+### Using a custom domain later
+
+1. Buy the domain and add the DNS records GitHub lists under **Settings → Pages**.
+2. Enter the domain in **Settings → Pages → Custom domain**.
+3. In `index.html`, replace `https://shreyjais02.github.io/shreyash-space/` with the new URL (the `canonical`, `og:url`, `og:image`, `twitter:image` tags and the JSON-LD `url`). Do the same in `robots.txt` and `sitemap.xml`.
+4. In `404.html`, change the two `/shreyash-space/` paths to `/`.
+
+## Link preview image
+
+`assets/og.png` (1200 × 630) is the picture shown when the link is pasted into LinkedIn, WhatsApp or Slack. Social sites cache it, so to refresh a preview after changes use LinkedIn's [Post Inspector](https://www.linkedin.com/post-inspector/).
 
 ## Structure
 
 ```
-index.html        page skeleton
-content.js        YOUR CONTENT (edit this)
-assets/style.css  styling
-assets/main.js    renders content.js into the page
+index.html              the whole page (content lives here)
+404.html                "page not found" page
+robots.txt, sitemap.xml search-engine files
+assets/style.css        styling, including responsive and print rules
+assets/main.js          copy-email button, photo slot, active nav link
+assets/favicon.svg      browser tab icon
+assets/og.png           link-preview image
+Shreyash Jaiswal Resume.pdf
 ```

@@ -1,90 +1,68 @@
-/* Builds the page from content.js. You normally don't need to edit this file. */
+/* Small progressive enhancements. The page is fully readable without this file. */
 (function () {
-  var s = window.SITE;
-  var $ = function (id) { return document.getElementById(id); };
+  "use strict";
 
-  // Escape text so content.js can't accidentally break the page
-  function esc(str) {
-    return String(str == null ? "" : str).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  // Footer year
+  var y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+
+  // Copy email
+  var btn = document.getElementById("copy");
+  var note = document.getElementById("copied");
+  var mail = document.getElementById("email");
+  if (btn && mail) {
+    var address = mail.textContent.trim();
+    var done = function (msg) {
+      if (!note) return;
+      note.textContent = msg;
+      setTimeout(function () { note.textContent = ""; }, 2200);
+    };
+    btn.addEventListener("click", function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(address).then(
+          function () { done("Copied!"); },
+          function () { done("Press Ctrl+C"); }
+        );
+        return;
+      }
+      // Fallback for older browsers / file:// previews
+      var t = document.createElement("textarea");
+      t.value = address;
+      t.setAttribute("readonly", "");
+      t.style.position = "fixed";
+      t.style.opacity = "0";
+      document.body.appendChild(t);
+      t.select();
+      try { done(document.execCommand("copy") ? "Copied!" : "Press Ctrl+C"); } catch (e) { done("Press Ctrl+C"); }
+      document.body.removeChild(t);
     });
   }
-  function btn(label, url, primary, external) {
-    if (!url) return "";
-    var ext = external ? ' target="_blank" rel="noopener"' : "";
-    return '<a class="btn' + (primary ? " primary" : "") + '" href="' + esc(url) + '"' + ext + ">" + esc(label) + "</a>";
+
+  // Portrait slot: stays hidden until assets/portrait.jpg exists.
+  var fig = document.querySelector(".portrait");
+  var img = fig && fig.querySelector("img[data-src]");
+  if (img) {
+    var probe = new Image();
+    probe.onload = function () { img.src = img.getAttribute("data-src"); fig.hidden = false; };
+    probe.src = img.getAttribute("data-src");
   }
 
-  // Header / hero
-  document.title = s.name + " | " + s.tagline;
-  $("brand").textContent = s.name;
-  $("hero-name").textContent = s.name;
-  $("tagline").textContent = s.tagline;
-  $("headline").textContent = s.headline;
-  $("footer-name").textContent = s.name;
-  $("year").textContent = new Date().getFullYear();
-
-  var c = s.contact;
-  $("hero-actions").innerHTML =
-    btn("Get in touch", "#contact", true) +
-    btn("Download resume", s.resume ? encodeURI(s.resume) : "", false, true) +
-    btn("LinkedIn", c.linkedin, false, true) +
-    btn("GitHub", c.github, false, true);
-
-  // About
-  $("about-text").innerHTML = s.about.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
-  $("facts").innerHTML = s.facts.map(function (f) {
-    return "<li><span>" + esc(f.label) + "</span><span>" + esc(f.value) + "</span></li>";
-  }).join("");
-
-  // Experience
-  $("experience-list").innerHTML = s.experience.map(function (j) {
-    return '<div class="job"><h3>' + esc(j.role) + "</h3>" +
-      '<div class="meta">' + esc(j.company) + " · " + esc(j.place) + " · " + esc(j.period) + "</div>" +
-      "<ul>" + j.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>";
-  }).join("");
-
-  // Projects
-  $("project-list").innerHTML = s.projects.map(function (p) {
-    return '<article class="card"><h3>' + esc(p.title) + "</h3>" +
-      '<div class="meta">' + esc(p.type) + " · " + esc(p.period) + "</div>" +
-      "<p>" + esc(p.description) + "</p>" +
-      "<ul>" + p.points.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-      '<ul class="tags">' + p.tags.map(function (t) { return '<li class="tag">' + esc(t) + "</li>"; }).join("") + "</ul>" +
-      btn(p.linkLabel || "View project", p.link, false, true) + "</article>";
-  }).join("");
-
-  // Skills
-  $("skill-list").innerHTML = s.skills.map(function (g) {
-    return '<div class="skill-group"><h3>' + esc(g.group) + '</h3><ul class="tags">' +
-      g.items.map(function (i) { return '<li class="tag">' + esc(i) + "</li>"; }).join("") + "</ul></div>";
-  }).join("");
-
-  // Education & certifications
-  $("education-list").innerHTML = "<h3>Education</h3>" + s.education.map(function (e) {
-    return '<div class="item"><strong>' + esc(e.degree) + "</strong><span>" +
-      esc(e.school) + " · " + esc(e.place) + "<br>" + esc(e.period) + (e.note ? " · " + esc(e.note) : "") + "</span></div>";
-  }).join("");
-  $("cert-list").innerHTML = "<h3>Certifications</h3>" + s.certifications.map(function (e) {
-    return '<div class="item"><strong>' + esc(e.name) + "</strong><span>" + esc(e.issuer) + " · " + esc(e.date) + "</span></div>";
-  }).join("");
-
-  // Contact
-  var others = (c.other || []).map(function (o) { return btn(o.label, o.url, false, true); }).join("");
-  $("contact-links").innerHTML =
-    btn(c.email, c.email ? "mailto:" + c.email : "", true) +
-    btn("LinkedIn", c.linkedin, false, true) +
-    btn("GitHub", c.github, false, true) +
-    (c.phone ? btn(c.phone, "tel:" + c.phone.replace(/\s/g, ""), false) : "") + others;
-
-  // Theme toggle (remembers choice; defaults to system preference)
-  var root = document.documentElement;
-  var saved = localStorage.getItem("theme");
-  var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-  root.setAttribute("data-theme", dark ? "dark" : "light");
-  $("theme-toggle").addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-  });
+  // Highlight the current section in the nav
+  var links = document.querySelectorAll(".links a");
+  if ("IntersectionObserver" in window && links.length) {
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove("on"); });
+        var a = map[e.target.id];
+        if (a) a.classList.add("on");
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    Object.keys(map).forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) io.observe(s);
+    });
+  }
 })();
