@@ -142,12 +142,18 @@ h1 span { color: var(--red); }
 }
 
 /* ---------- Phone ---------- */
-@media (max-width: 760px) {
-  :root { --pad: 20px; --bar: 56px; }
+@media (max-width: 900px) {
   .bar { flex-wrap: wrap; row-gap: 0; padding-top: 10px; padding-bottom: 0; }
-  .links { order: 3; width: 100%; margin: 8px 0 0; padding-bottom: 10px; gap: 20px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  .links { order: 3; width: 100%; margin: 8px 0 0; padding-bottom: 4px; gap: 22px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  .links a { padding: 9px 0; }
   .pill { padding: 6px 12px; }
   html { scroll-padding-top: 100px; }
+}
+
+@media (max-width: 760px) {
+  :root { --pad: 20px; --bar: 56px; }
+  .stat b { font-size: clamp(24px, 7.5vw, 40px); }
+  .ls a, .mail a { padding: 6px 0; }
   .hero { padding-top: 32px; }
   .meta { grid-template-columns: 1fr 1fr; }
   .skim { grid-template-columns: 1fr; }
