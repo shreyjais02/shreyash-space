@@ -1,283 +1,572 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shreyash Jaiswal — Application Developer · Data Science &amp; ML</title>
-<meta name="description" content="Shreyash Jaiswal is an Application Developer at IBM India working across Oracle Fusion, data science and machine learning. Fine-tuned a 406M-parameter legal summariser (86.2% ROUGE-L) and analysed 100,000+ loan records.">
-<meta name="author" content="Shreyash Jaiswal">
-<meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://shreyjais02.github.io/shreyash-space/">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Shreyash Jaiswal builds Oracle enterprise systems at IBM and works in data science and AI. Selected work, certifications and how he thinks about building things that hold up in production.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
+<link rel="canonical" href="https://shreyjais02.github.io/shreyash-space/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Shreyash Jaiswal">
-<meta property="og:title" content="Shreyash Jaiswal — Application Developer · Data Science &amp; ML">
-<meta property="og:description" content="Oracle Fusion, data science and machine learning. 10+ production reports, 200+ man-hours saved a year, and an 86.2% ROUGE-L legal summariser.">
+<meta property="og:title" content="Shreyash Jaiswal — Oracle enterprise engineering · Data science & AI">
+<meta property="og:description" content="Oracle enterprise systems at IBM, data science and AI. Selected work, certifications and how he thinks about building things that hold up in production.">
 <meta property="og:url" content="https://shreyjais02.github.io/shreyash-space/">
 <meta property="og:image" content="https://shreyjais02.github.io/shreyash-space/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Shreyash Jaiswal. Application Developer, Data Science and Machine Learning.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Shreyash Jaiswal — Application Developer · Data Science &amp; ML">
-<meta name="twitter:description" content="Oracle Fusion, data science and machine learning. 10+ production reports, 200+ man-hours saved a year, and an 86.2% ROUGE-L legal summariser.">
-<meta name="twitter:image" content="https://shreyjais02.github.io/shreyash-space/assets/og.png">
-
-<link rel="stylesheet" href="assets/style.css">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Shreyash Jaiswal",
-  "url": "https://shreyjais02.github.io/shreyash-space/",
-  "jobTitle": "Application Developer",
-  "worksFor": { "@type": "Organization", "name": "IBM India" },
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": "VIT Bhopal University" },
-  "knowsAbout": ["Machine Learning", "Natural Language Processing", "Large Language Models", "Oracle Fusion HCM", "SQL", "PL/SQL", "Web Development"],
-  "sameAs": [
-    "https://linkedin.com/in/shreyashjais02",
-    "https://github.com/shreyjais02"
-  ]
+<title>Shreyash Jaiswal — Oracle enterprise engineering · Data science &amp; AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff;
+  --ink:#0a0a0a;
+  --grey:#5c5c5c;
+  --faint:#767676;
+  --line:#d9d9d9;
+  --red:#f23300;
+  --red-dark:#c92600;
 }
-</script>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.55;letter-spacing:-.01em;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--red);color:#fff}
+a{color:inherit}
+.wrap{max-width:1340px;margin:0 auto;padding:0 34px}
+@media(max-width:640px){.wrap{padding:0 20px}}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px solid var(--ink)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand sup{font-size:9px;font-weight:600}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:8px 0;border-bottom:3px solid transparent}
+.nav-links a:hover{color:var(--red-dark);border-bottom-color:var(--red)}
+.nav-links a.pill{border:2px solid var(--ink);border-radius:999px;padding:7px 16px}
+.nav-links a.pill:hover{background:var(--ink);color:#fff}
+@media(max-width:900px){.nav-links a:nth-child(2),.nav-links a:nth-child(4){display:none}.nav-links{gap:20px}}
+@media(max-width:560px){.nav-links a:nth-child(1),.nav-links a:nth-child(3){display:none}.brand{font-size:12.5px}}
+
+/* ---------- hero ---------- */
+.hero{padding-top:56px}
+h1{margin:0;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.045em;font-size:clamp(58px,13.2vw,196px)}
+h1 .surname{color:var(--red);display:block}
+.hero-sub{font-size:clamp(23px,3.1vw,36px);font-weight:700;line-height:1.22;letter-spacing:-.025em;max-width:21em;margin:38px 0 0}
+.hero-sub .dim{color:var(--grey)}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:44px 0 40px}
+.meta .lab{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.meta .val{font-size:17.5px;font-weight:700;line-height:1.35;letter-spacing:-.015em}
+@media(max-width:820px){.meta{grid-template-columns:1fr 1fr;gap:24px 20px}}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:64px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:14px 26px;text-decoration:none;font-size:13.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);transition:background .12s ease,color .12s ease}
+.btn-red{background:var(--red-dark);border-color:var(--red-dark);color:#fff}
+.btn-red:hover{background:var(--ink);border-color:var(--ink)}
+.btn-line{background:var(--paper);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+
+/* three columns */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--ink)}
+.trio>div{padding:28px 30px 34px 0}
+.trio>div+div{border-left:1px solid var(--line);padding-left:30px}
+.trio .lab{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red-dark);margin-bottom:14px}
+.trio p{margin:0;font-size:19px;font-weight:600;line-height:1.42;letter-spacing:-.018em}
+@media(max-width:860px){
+  .trio{grid-template-columns:1fr}
+  .trio>div{padding:24px 0}
+  .trio>div+div{border-left:none;border-top:1px solid var(--line);padding-left:0}
+}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.stat{padding:24px 24px 26px 0}
+.stat+.stat{border-left:1px solid var(--line);padding-left:24px}
+.stat .num{font-size:clamp(40px,4.6vw,62px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.stat .lab{color:var(--grey);font-size:14.5px;line-height:1.45;margin-top:10px;max-width:17em}
+@media(max-width:820px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:none;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+}
+
+/* ---------- sections ---------- */
+section{padding:78px 0 10px}
+.sec-grid{display:grid;grid-template-columns:230px 1fr;gap:36px}
+.sec-label{font-size:13.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding-top:8px}
+.sec-label .no{color:var(--red-dark);margin-right:10px}
+@media(max-width:900px){.sec-grid{grid-template-columns:1fr;gap:20px}section{padding-top:56px}}
+.sec-intro{font-size:clamp(28px,3.6vw,44px);font-weight:700;line-height:1.18;letter-spacing:-.028em;margin:0 0 14px;max-width:19em}
+.sec-intro .dim{color:var(--grey)}
+.sec-note{color:var(--grey);font-size:17.5px;margin:0 0 8px;max-width:36em}
+
+/* ---------- case studies ---------- */
+.case{border-top:1px solid var(--line);padding:44px 0 52px;display:grid;grid-template-columns:230px 1fr;gap:36px}
+.case:first-of-type{border-top:none;padding-top:34px}
+.case .ctx{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);line-height:1.7;padding-top:10px}
+.case .ctx .no{color:var(--red-dark);display:block;font-size:15px}
+.case h3{margin:0;font-size:clamp(30px,3.8vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.032em;max-width:15em}
+.case .one{font-size:20px;line-height:1.45;margin:16px 0 0;max-width:34em}
+.case .one strong{font-weight:700}
+.case-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px;margin-top:34px}
+.case-cols h4{margin:0 0 9px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red-dark)}
+.case-cols p{margin:0;color:#2b2b2b;font-size:16.5px}
+.case-cols p strong{font-weight:700;color:var(--ink)}
+.metrics{display:flex;flex-wrap:wrap;gap:18px 56px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:20px 0 22px;margin-top:36px}
+.metrics .num{font-size:clamp(32px,3.4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.metrics .lab{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--grey);margin-top:8px;max-width:18em;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tag{font-size:13px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:5px 14px}
+.learned{margin-top:34px;max-width:40em}
+.learned .lab{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red-dark);margin-bottom:10px}
+.learned p{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.32;letter-spacing:-.022em}
+.learned p::before{content:"■ ";color:var(--red);font-size:.55em;vertical-align:.35em}
+@media(max-width:900px){.case{grid-template-columns:1fr;gap:14px}.case .ctx{padding-top:0}.case .ctx .no{display:inline;margin-right:10px}}
+@media(max-width:700px){.case-cols{grid-template-columns:1fr;gap:22px}}
+
+/* ---------- thinking ---------- */
+.principles{margin-top:26px}
+.principle{display:grid;grid-template-columns:90px 1fr 1.15fr;gap:30px;border-top:1px solid var(--line);padding:34px 0}
+.principle .no{font-size:clamp(30px,3.4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--red)}
+.principle h3{margin:2px 0 0;font-size:clamp(23px,2.6vw,31px);font-weight:800;line-height:1.14;letter-spacing:-.028em}
+.principle p{margin:4px 0 0;color:#2b2b2b;font-size:16.5px;max-width:34em}
+.principle p strong{font-weight:700;color:var(--ink)}
+@media(max-width:820px){.principle{grid-template-columns:56px 1fr}.principle p{grid-column:2}}
+.quote{background:var(--ink);color:#fff;margin-top:44px;padding:52px 56px 46px}
+.quote .mark{color:var(--red);font-size:64px;font-weight:800;line-height:.5;display:block;margin-bottom:26px}
+.quote p{margin:0;font-size:clamp(24px,3.4vw,40px);font-weight:700;line-height:1.28;letter-spacing:-.026em;max-width:24em}
+.quote cite{display:block;margin-top:26px;font-style:normal;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#bdbdbd}
+@media(max-width:640px){.quote{padding:38px 24px 34px}}
+
+/* ---------- certifications ---------- */
+.cert-list{margin-top:22px}
+.cert{display:grid;grid-template-columns:150px 1fr auto;gap:26px;align-items:start;border-top:1px solid var(--line);padding:26px 0}
+.cert:last-child{border-bottom:1px solid var(--line)}
+.cert .when{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);line-height:1.7;padding-top:5px}
+.cert .when .new{display:inline-block;background:var(--red-dark);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.09em;padding:2px 8px;margin-top:6px}
+.cert h3{margin:0;font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.022em;max-width:30em}
+.cert p{margin:6px 0 0;color:var(--grey);font-size:15.5px;max-width:38em}
+.verify{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--red-dark);border-bottom:3px solid var(--red);padding:6px 0;white-space:nowrap}
+.verify:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.cert .issuer{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding-top:12px;white-space:nowrap}
+@media(max-width:720px){
+  .cert{grid-template-columns:1fr auto;gap:8px 18px}
+  .cert .when{grid-column:1/-1;padding-top:0;display:flex;align-items:center;gap:12px}
+  .cert .when .new{margin-top:0}
+}
+
+/* ---------- background ---------- */
+.role{display:grid;grid-template-columns:190px 1fr;gap:30px;border-top:1px solid var(--line);padding:30px 0}
+.role:first-of-type{margin-top:22px}
+.role .when{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);line-height:1.7;padding-top:6px}
+.role h3{margin:0;font-size:clamp(22px,2.7vw,30px);font-weight:800;letter-spacing:-.028em;line-height:1.15}
+.role h3 .org{color:var(--red-dark)}
+.role p{margin:9px 0 0;color:#2b2b2b;font-size:16.5px;max-width:40em}
+@media(max-width:700px){.role{grid-template-columns:1fr;gap:8px}}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:56px}
+.skill{border-top:1px solid var(--line);padding:24px 0 28px}
+.skill .lab{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red-dark);margin-bottom:12px}
+.skill p{margin:0;font-size:20px;font-weight:700;line-height:1.4;letter-spacing:-.02em}
+@media(max-width:760px){.skills{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.contact{background:var(--red);color:#fff;margin-top:96px;padding:84px 0 72px}
+.contact h2{margin:0;font-size:clamp(64px,12vw,176px);font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.045em}
+.contact .sub{font-size:clamp(19px,2.4vw,24px);font-weight:700;line-height:1.4;letter-spacing:-.02em;max-width:27em;margin:36px 0 0}
+.email-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin-top:44px}
+.email-big{font-size:clamp(21px,3.6vw,40px);font-weight:800;letter-spacing:-.03em;text-decoration:none;border-bottom:4px solid #fff;padding-bottom:4px;word-break:break-all}
+.email-big:hover{border-bottom-color:var(--ink)}
+.copy-btn{background:none;border:2px solid #fff;color:#fff;min-height:48px;padding:11px 22px;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.copy-btn:hover{background:#fff;color:var(--red-dark)}
+.copy-note{font-size:15px;font-weight:700;min-height:24px;margin:16px 0 0}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:30px}
+.contact-links a{font-size:17px;font-weight:700;text-decoration:none;border-bottom:2px solid #fff;padding-bottom:3px}
+.contact-links a:hover{border-bottom-color:var(--ink)}
+footer{padding:28px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--grey);font-size:14px;display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
+.dl{background:none;border:none;color:var(--grey);font-size:14px;font-weight:600;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.dl:hover{color:var(--red-dark)}
+@media print{
+  nav,.btn-row,.copy-btn,.dl{display:none!important}
+  .contact{background:#fff;color:#000;border-top:3px solid #000}
+  section{padding-top:36px}
+}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Shreyash Jaiswal, back to top">Shreyash Jaiswal&reg;</a>
-    <nav class="links" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
+<nav aria-label="Page">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">Shreyash Jaiswal<sup>®</sup></a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#thinking">Thinking</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#background">Background</a>
       <a href="#contact">Contact</a>
-    </nav>
-    <a class="pill" href="Shreyash%20Jaiswal%20Resume.pdf" target="_blank" rel="noopener">Résumé &#8599;</a>
+      <a class="pill" href="https://www.linkedin.com/in/shreyashjais02" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <h1>Shreyash<span class="surname">Jaiswal.</span></h1>
+  <p class="hero-sub">Enterprise systems by day. Data science by training. <span class="dim">The interesting work is where those two collide.</span></p>
+
+  <div class="meta">
+    <div><div class="lab">Focus</div><div class="val">Enterprise apps / Data science / AI</div></div>
+    <div><div class="lab">Currently</div><div class="val">Associate System Engineer, IBM</div></div>
+    <div><div class="lab">Based</div><div class="val">Bengaluru, India</div></div>
+    <div><div class="lab">Education</div><div class="val">Integrated MTech, VIT Bhopal</div></div>
+  </div>
+
+  <div class="btn-row">
+    <a class="btn btn-red" href="#work">See the work</a>
+    <a class="btn btn-line" href="https://www.linkedin.com/in/shreyashjais02" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn btn-line" href="https://github.com/shreyjais02" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+
+  <div class="trio">
+    <div>
+      <div class="lab">Who I am</div>
+      <p>An Oracle Fusion developer at IBM with a master&rsquo;s in computational and data science. Two tracks, one person, and each side makes the other better.</p>
+    </div>
+    <div>
+      <div class="lab">What I&rsquo;ve done</div>
+      <p>Shipped production reports, integrations and approval workflows, fine-tuned a 406M-parameter model to 86.2% ROUGE-L, and benchmarked my way past 96% on a clinical prediction problem.</p>
+    </div>
+    <div>
+      <div class="lab">What I&rsquo;m into</div>
+      <p>Connecting with people around the world who work on enterprise systems and AI, and swapping notes on what actually holds up in production.</p>
+    </div>
+  </div>
+
+  <div class="stats" aria-label="A few numbers">
+    <div class="stat"><div class="num">200+</div><div class="lab">man-hours saved every year by the Oracle PaaS work I have shipped</div></div>
+    <div class="stat"><div class="num">10+</div><div class="lab">production reports built on Oracle Fusion PaaS</div></div>
+    <div class="stat"><div class="num">86.2%</div><div class="lab">ROUGE-L F1 from a fine-tuned BART model summarising Indian legal documents</div></div>
+    <div class="stat"><div class="num">96%+</div><div class="lab">accuracy predicting chronic kidney disease, after benchmarking 12+ models</div></div>
   </div>
 </header>
 
-<main id="main">
-  <div class="wrap">
+<main class="wrap">
 
-    <!-- ===== Hero ===== -->
-    <section class="hero" id="top" aria-labelledby="name">
-      <h1 id="name">Shreyash<br><span>Jaiswal.</span></h1>
-      <p class="lead">I build machine-learning models, LLM tools and enterprise automations that save people real time.</p>
-
-      <dl class="meta">
-        <div><dt>Focus</dt><dd>Enterprise apps / Data science / Machine learning</dd></div>
-        <div><dt>Currently</dt><dd>Application Developer, IBM India</dd></div>
-        <div><dt>Based</dt><dd>India</dd></div>
-        <div><dt>Education</dt><dd>Integrated MTech, VIT Bhopal</dd></div>
-      </dl>
-
-      <div class="cta">
-        <a class="btn solid" href="#contact">Get in touch</a>
-        <a class="btn" href="Shreyash%20Jaiswal%20Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
-      </div>
-    </section>
-
-    <!-- ===== Skim strip ===== -->
-    <section class="skim" aria-label="At a glance">
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-grid">
+      <div class="sec-label"><span class="no">01</span>Work</div>
       <div>
-        <h2>Who I am</h2>
-        <p>An Application Developer at IBM India, building on Oracle Fusion, with a background in data science and machine learning.</p>
+        <h2 class="sec-intro" id="work-h">Four pieces of work I can talk about properly. <span class="dim">The problem, what I actually did, how it turned out.</span></h2>
       </div>
-      <div>
-        <h2>What I've done</h2>
-        <p>Shipped 10+ production reports and approval workflows, fine-tuned a 406M-parameter model to 86.2% ROUGE-L, and analysed 100,000+ loan records.</p>
-      </div>
-      <div>
-        <h2>What I'm after</h2>
-        <p>Roles where data, AI and enterprise engineering meet, on a team that values clear communication and well-documented, dependable work.</p>
-      </div>
-    </section>
+    </div>
 
-    <!-- ===== Numbers ===== -->
-    <section class="stats" aria-label="Key numbers">
-      <div class="stat"><b>100,000+</b><span>loan records analysed at SBI, at 90% precision</span></div>
-      <div class="stat"><b>86.2%</b><span>ROUGE-L on a fine-tuned 406M-parameter legal summariser</span></div>
-      <div class="stat"><b>200+</b><span>man-hours saved a year through Oracle PaaS developments</span></div>
-      <div class="stat"><b>10+</b><span>production reports built on Oracle Fusion HCM</span></div>
-      <div class="stat"><b>10+</b><span>HCM data loads run, about 5,000 records each</span></div>
-    </section>
-
-    <!-- ===== About ===== -->
-    <section class="row" id="about" aria-labelledby="h-about">
-      <div class="label">
-        <h2 id="h-about"><i>01</i>About</h2>
-        <figure class="portrait" hidden>
-          <img data-src="assets/portrait.jpg" alt="Portrait of Shreyash Jaiswal" width="480" height="600">
-        </figure>
-      </div>
+    <article class="case">
+      <div class="ctx"><span class="no">01 / 04</span>IBM<br>Since Apr 2026</div>
       <div>
-        <p class="big">Data science, machine learning and web development, applied to real problems in finance, healthcare and the enterprise.</p>
-        <p class="big soft">Today I build reports, integrations and approval workflows on Oracle Fusion for a large mining enterprise in the Middle East. Before that I trained predictive models on real loan data and fine-tuned a transformer on Indian legal text.</p>
-      </div>
-    </section>
-
-    <!-- ===== Experience ===== -->
-    <section class="row" id="experience" aria-labelledby="h-exp">
-      <h2 class="label" id="h-exp"><i>02</i>Experience</h2>
-      <div>
-        <article class="it">
-          <div class="d">Apr 2026 – Present<br>Bengaluru, KA</div>
+        <h3>Oracle Fusion integrations, reports and workflows</h3>
+        <p class="one">I am an Associate System Engineer working on Oracle Technical Fusion PaaS. <strong>I build integrations, reports and approval workflows on Oracle Fusion HCM</strong>, mostly with PL/SQL, REST APIs and Oracle Integration Cloud.</p>
+        <div class="case-cols">
           <div>
-            <h3>Application Developer, Oracle Technical Fusion</h3>
-            <div class="co">IBM India <span>· client: a large mining enterprise in the Middle East</span></div>
-            <ul>
-              <li>Built 10+ custom Oracle Fusion HCM reports in SQL, PL/SQL and BI Publisher (attrition, contractual staff, air-ticket eligibility, leave balance) for client reporting and audit.</li>
-              <li>Automated report delivery and notifications with Oracle Integrations and REST APIs, including scheduled reports to the CEO and probation alerts.</li>
-              <li>Designed an end-to-end probation management pipeline on Oracle Process Automation, Visual Builder Cloud Service and Fusion, with a two-level approval flow.</li>
-              <li>Fixed defects in existing reports and the offer-letter generation automation. Oracle PaaS developments now save 200+ man-hours a year.</li>
-              <li>Ran 10+ HCM Data Loads of about 5,000 records each, covering employee goals, employee management and job-role updates.</li>
-            </ul>
-            <p class="stack"><b>Stack</b> Oracle Fusion HCM · Oracle Integrations · OPA · VBCS · REST APIs · SQL · PL/SQL · BI Publisher</p>
+            <h4>The problem</h4>
+            <p>A lot of enterprise work still depends on manual reports, spreadsheet-driven data loads and approval steps tracked outside the system. Each manual step is slow, and each one is a place where data can end up incomplete or inconsistent.</p>
           </div>
-        </article>
-
-        <article class="it">
-          <div class="d">Oct 2025 – Mar 2026<br>Hyderabad, TS</div>
           <div>
-            <h3>Software Development Faculty Trainee</h3>
-            <div class="co">NxtWave Disruptive Technologies</div>
-            <ul>
-              <li>Completed a structured faculty programme in full-stack web development and Generative AI fundamentals.</li>
-              <li>Delivered online and in-person demo lectures on programming concepts, practising how to explain technical ideas clearly to learners.</li>
-              <li>Joined fortnightly workshops on teaching methods and technical communication.</li>
-            </ul>
-            <p class="stack"><b>Stack</b> Python · HTML · CSS · Bootstrap · Generative AI</p>
+            <h4>What I built</h4>
+            <p>Production reports in <strong>SQL, PL/SQL and BI Publisher</strong>. Automations through <strong>Oracle Integration Cloud and REST APIs</strong>. An <strong>approval workflow on Oracle Process Cloud and VBCS</strong>, plus HCM Data Loads for bulk data movement, with error handling for the cases where a load or integration only partly succeeds.</p>
           </div>
-        </article>
-
-        <article class="it">
-          <div class="d">Apr 2024 – Jul 2024<br>Navi Mumbai, MH</div>
-          <div>
-            <h3>Data Science Intern</h3>
-            <div class="co">State Bank of India</div>
-            <ul>
-              <li>Analysed 100,000+ education-loan records to build default-prediction models at 90% precision, improving the reliability of predictions by 25%.</li>
-              <li>Used Logistic Regression and Random Forest to lift prediction accuracy by over 30% against baseline methods.</li>
-              <li>Applied PCA preprocessing, cutting processing time by 40%.</li>
-              <li>Reached 85%+ accuracy on loan-default prediction to support decision making and risk management.</li>
-            </ul>
-            <p class="stack"><b>Stack</b> Python · Logistic Regression · Random Forest · PCA</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== Projects ===== -->
-    <section class="row" id="projects" aria-labelledby="h-proj">
-      <h2 class="label" id="h-proj"><i>03</i>Projects</h2>
-      <div>
-        <article class="it">
-          <div class="d">Jan 2025 – Apr 2025<br>Individual project</div>
-          <div>
-            <h3>Indian Legal Document Summarisation</h3>
-            <p class="desc">Fine-tuned a 406M-parameter BART-large transformer on 11,278 Indian legal documents to make dense legal text easier to read.</p>
-            <dl class="res">
-              <div><dt>86.2%</dt><dd>ROUGE-L F1</dd></div>
-              <div><dt>67.4%</dt><dd>average compression</dd></div>
-              <div><dt>3.1×</dt><dd>faster convergence</dd></div>
-            </dl>
-            <ul>
-              <li>Tokenised 90,224+ document–summary pairs with Hugging Face Datasets and Transformers, with under 2% data loss.</li>
-              <li>Trained on a Colab T4 GPU with FP16 mixed precision, which also gave a 41.3% smaller model.</li>
-            </ul>
-            <p class="tags"><span>NLP</span><span>BART</span><span>Hugging Face</span><span>PyTorch</span><span>LLMs</span></p>
-          </div>
-        </article>
-
-        <article class="it">
-          <div class="d">Jan 2023 – Mar 2023<br>Team project</div>
-          <div>
-            <h3>Chronic Kidney Disease Prediction</h3>
-            <p class="desc">An end-to-end ML pipeline that predicts chronic kidney disease from 25 medical attributes.</p>
-            <dl class="res">
-              <div><dt>96%+</dt><dd>accuracy</dd></div>
-              <div><dt>12+</dt><dd>models benchmarked</dd></div>
-              <div><dt>25</dt><dd>medical attributes</dd></div>
-            </dl>
-            <ul>
-              <li>Cleaned the data with outlier treatment, imputation and skewness correction.</li>
-              <li>Benchmarked 12+ models (SVM, XGBoost, CatBoost, Random Forest, stacking) and tuned the best with GridSearchCV.</li>
-              <li>Handled class imbalance with SMOTE and validated with 5-fold cross-validation.</li>
-            </ul>
-            <p class="tags"><span>Machine Learning</span><span>XGBoost</span><span>scikit-learn</span><span>Healthcare</span></p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== Skills ===== -->
-    <section class="row" id="skills" aria-labelledby="h-skills">
-      <h2 class="label" id="h-skills"><i>04</i>Skills</h2>
-      <div class="sk">
-        <div><h3>Data &amp; AI</h3><p>Python, Machine Learning, Deep Learning, Generative AI, NLP &amp; LLMs, Statistical &amp; Data Analysis</p></div>
-        <div><h3>Oracle &amp; enterprise</h3><p>Oracle Fusion HCM, Oracle Integrations, Oracle VBCS, Oracle Process Automation, SQL, PL/SQL, BI Publisher</p></div>
-        <div><h3>Web</h3><p>HTML, CSS, JavaScript, Bootstrap, Tailwind CSS, REST APIs</p></div>
-        <div><h3>Data visualisation</h3><p>Tableau, Power BI, Excel</p></div>
-        <div><h3>Tools &amp; cloud</h3><p>Git, AWS Cloud Services</p></div>
-      </div>
-    </section>
-
-    <!-- ===== Education ===== -->
-    <section class="row" id="education" aria-labelledby="h-edu">
-      <h2 class="label" id="h-edu"><i>05</i>Education</h2>
-      <div>
-        <div class="sm">
-          <b>Integrated MTech in CSE (Computational and Data Science)</b>
-          <small>VIT Bhopal University · Bhopal, MP · Oct 2020 – Oct 2025 · CGPA 8.48</small>
         </div>
-        <div class="sm">
-          <b>Generative AI with Large Language Models</b>
-          <small>Coursera · Jan 2025</small>
+        <div class="metrics">
+          <div><div class="num">200+</div><div class="lab">Man-hours saved per year</div></div>
+          <div><div class="num">10+</div><div class="lab">Reports live in production</div></div>
+          <div><div class="num">1</div><div class="lab">Approval workflow replacing manual tracking</div></div>
         </div>
-        <div class="sm">
-          <b>Applied Machine Learning in Python</b>
-          <small>Coursera · Mar 2024</small>
-        </div>
-        <div class="sm">
-          <b>AWS Cloud Foundations</b>
-          <small>AWS Academy · May 2022</small>
+        <div class="tags"><span class="tag">Oracle Fusion HCM</span><span class="tag">Integration Cloud</span><span class="tag">BI Publisher</span><span class="tag">Process Cloud</span><span class="tag">VBCS</span><span class="tag">SQL / PL/SQL</span><span class="tag">REST APIs</span></div>
+        <div class="learned">
+          <div class="lab">What it taught me</div>
+          <p>Production is unforgiving in a useful way. An integration that works in testing can still fail halfway in real life and leave data in a bad state. I design for that now, before it happens, not after.</p>
         </div>
       </div>
-    </section>
+    </article>
 
-  </div>
+    <article class="case">
+      <div class="ctx"><span class="no">02 / 04</span>Research project</div>
+      <div>
+        <h3>Summarising Indian legal documents</h3>
+        <p class="one">Legal judgments are long, dense and written for other lawyers. <strong>I fine-tuned a transformer model to turn them into summaries a person can actually read</strong>, without losing the parts that matter.</p>
+        <div class="case-cols">
+          <div>
+            <h4>The problem</h4>
+            <p>Off-the-shelf summarisation models are mostly trained on news and general text. Indian legal writing has its own structure and vocabulary, so a generic model tends to produce fluent summaries that quietly drop the legally important bits.</p>
+          </div>
+          <div>
+            <h4>What I did</h4>
+            <p>Fine-tuned <strong>BART-large, a 406M parameter model</strong>, on <strong>11,278 Indian legal documents</strong>. Then measured it properly instead of eyeballing a few outputs and calling it done.</p>
+          </div>
+        </div>
+        <div class="metrics">
+          <div><div class="num">86.2%</div><div class="lab">ROUGE-L F1 against reference summaries</div></div>
+          <div><div class="num">67.4%</div><div class="lab">Average compression of the original</div></div>
+          <div><div class="num">11,278</div><div class="lab">Legal documents used for fine-tuning</div></div>
+        </div>
+        <div class="tags"><span class="tag">BART-large</span><span class="tag">Transformers</span><span class="tag">Fine-tuning</span><span class="tag">NLP</span><span class="tag">ROUGE evaluation</span></div>
+        <div class="learned">
+          <div class="lab">What it taught me</div>
+          <p>A metric is a starting point, not a verdict. ROUGE told me the summaries overlapped well with the references. Reading them myself told me whether they were actually useful. You need both.</p>
+        </div>
+      </div>
+    </article>
 
-  <!-- ===== Contact (full-bleed) ===== -->
-  <section class="contact" id="contact" aria-labelledby="h-contact">
-    <div class="wrap">
-      <h2 id="h-contact">Say<br>hello.</h2>
-      <p class="intro">Roles, projects or just a conversation about data, AI and enterprise engineering. Email is the quickest way to reach me.</p>
-      <p class="mail">
-        <a id="email" href="mailto:shreyashjais2002@gmail.com">shreyashjais2002@gmail.com</a>
-        <button type="button" id="copy" class="copy">Copy email</button>
-        <span id="copied" class="copied" role="status" aria-live="polite"></span>
-      </p>
-      <p class="ls">
-        <a href="https://linkedin.com/in/shreyashjais02" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-        <a href="https://github.com/shreyjais02" target="_blank" rel="noopener">GitHub &#8599;</a>
-        <a href="Shreyash%20Jaiswal%20Resume.pdf" target="_blank" rel="noopener">Résumé &#8599;</a>
-      </p>
+    <article class="case">
+      <div class="ctx"><span class="no">03 / 04</span>Machine learning project</div>
+      <div>
+        <h3>Predicting chronic kidney disease</h3>
+        <p class="one">A clinical prediction problem where being wrong has a cost. <strong>I benchmarked more than a dozen models properly</strong> rather than picking a favourite and tuning it until it looked good.</p>
+        <div class="case-cols">
+          <div>
+            <h4>The problem</h4>
+            <p>Medical datasets are usually imbalanced, and a model can look accurate while mostly predicting the majority class. That is exactly the failure mode you cannot afford when the prediction is about someone&rsquo;s health.</p>
+          </div>
+          <div>
+            <h4>What I did</h4>
+            <p>Compared <strong>12+ models including XGBoost, CatBoost and stacking ensembles</strong>. Used <strong>SMOTE</strong> to handle class imbalance and <strong>5-fold cross-validation</strong> so the scores reflected how the models generalise, not how well they memorised.</p>
+          </div>
+        </div>
+        <div class="metrics">
+          <div><div class="num">96%+</div><div class="lab">Prediction accuracy</div></div>
+          <div><div class="num">12+</div><div class="lab">Models benchmarked head to head</div></div>
+          <div><div class="num">5-fold</div><div class="lab">Cross-validation on every result</div></div>
+        </div>
+        <div class="tags"><span class="tag">XGBoost</span><span class="tag">CatBoost</span><span class="tag">Stacking</span><span class="tag">SMOTE</span><span class="tag">Cross-validation</span><span class="tag">Python</span></div>
+        <div class="learned">
+          <div class="lab">What it taught me</div>
+          <p>The honest evaluation setup matters more than the model. Get the validation wrong and every number after it is fiction, however impressive it looks.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="ctx"><span class="no">04 / 04</span>State Bank of India<br>Apr – Jul 2024</div>
+      <div>
+        <h3>Education-loan default prediction at SBI</h3>
+        <p class="one">My first taste of data science where the answer actually mattered. <strong>As an intern at State Bank of India, I built models to predict which education loans were likely to default.</strong></p>
+        <div class="case-cols">
+          <div>
+            <h4>The problem</h4>
+            <p>Flagging a good borrower as risky and missing a real default are not equal mistakes. The bank cares far more about one direction of error than the other, and the modelling has to respect that from the start.</p>
+          </div>
+          <div>
+            <h4>What I did</h4>
+            <p>Built default-prediction models with a <strong>precision-first mindset</strong>, and spent most of the effort where it usually pays off. Feature engineering, and careful evaluation of what the models were really doing rather than trusting a single headline score.</p>
+          </div>
+        </div>
+        <div class="metrics">
+          <div><div class="num">Precision</div><div class="lab">The metric that drove model choices, not raw accuracy</div></div>
+          <div><div class="num">Real data</div><div class="lab">Banking data with real consequences attached</div></div>
+        </div>
+        <div class="tags"><span class="tag">Classification</span><span class="tag">Feature engineering</span><span class="tag">Model evaluation</span><span class="tag">Python</span></div>
+        <div class="learned">
+          <div class="lab">What it taught me</div>
+          <p>Ask what a wrong answer costs before choosing how to measure success. That one question changes the whole shape of the work, and it applies just as much to integrations as it does to models.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="thinking" aria-labelledby="thinking-h">
+    <div class="sec-grid">
+      <div class="sec-label"><span class="no">02</span>Thinking</div>
+      <div>
+        <h2 class="sec-intro" id="thinking-h">Tools change every couple of years. <span class="dim">This is the part that tends to stay true.</span></h2>
+      </div>
+    </div>
+
+    <div class="principles">
+      <div class="principle">
+        <div class="no">01</div>
+        <h3>Assume it will fail, then design around it</h3>
+        <p>Earlier I mostly designed for the happy path and handled errors when they showed up. Now I assume <strong>something will fail at some point</strong>, especially the partial kind where an integration succeeds halfway and leaves data in a bad state. Retries, idempotency and clear error handling belong in the design, not in the incident call afterwards.</p>
+      </div>
+      <div class="principle">
+        <div class="no">02</div>
+        <h3>Measure honestly, then read the output</h3>
+        <p>Whether it is ROUGE on a summariser or cross-validation on a clinical model, I want numbers I can defend. Then I still go and <strong>look at the actual outputs</strong>, because a good score on a bad artefact is worse than useless. It is convincing.</p>
+      </div>
+      <div class="principle">
+        <div class="no">03</div>
+        <h3>Start from what a wrong answer costs</h3>
+        <p>At SBI that meant precision over accuracy. In enterprise integrations it means knowing which failures are annoying and which ones corrupt someone&rsquo;s record. <strong>The cost of being wrong should shape the design</strong>, not get discovered after launch.</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      <span class="mark" aria-hidden="true">&ldquo;</span>
+      <p>I now assume an error absolutely will happen sometime, and I make my integrations able to work around it before it blows up in production. Thinking through how things could break, and building around it, is where I have improved the most.</p>
+    </div>
+  </section>
+
+  <section id="certifications" aria-label="Certifications">
+    <div class="sec-grid">
+      <div class="sec-label"><span class="no">03</span>Certifications</div>
+    </div>
+
+    <div class="cert-list">
+      <div class="cert">
+        <div class="when">28 Dec 2026<span class="new">Newest</span></div>
+        <div>
+          <h3>Oracle Cloud Infrastructure Certified Application Integration Professional</h3>
+          <p>Oracle. Valid until 28 Dec 2028. The one that changed how I think about partial failures and designing integrations that recover cleanly.</p>
+        </div>
+        <a class="verify" href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=815CCFB9DBC6D9A6A3BF212D0F9B8DC26EDBC8F361909EE16A6E054F3FADB1F4" target="_blank" rel="noopener">Verify ↗</a>
+      </div>
+      <div class="cert">
+        <div class="when">29 Nov 2026<span class="new">Recent</span></div>
+        <div>
+          <h3>Oracle Fusion AI Agent Studio Certified Foundations Associate</h3>
+          <p>Oracle. Building AI agents inside Fusion applications.</p>
+        </div>
+        <a class="verify" href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=53917026A48D2EBCD5A1FCE048E23801041C08964E0A7BC5BB69473E73393F68" target="_blank" rel="noopener">Verify ↗</a>
+      </div>
+      <div class="cert">
+        <div class="when">Sep 2026</div>
+        <div>
+          <h3>Claude Certified Developer, Foundations</h3>
+          <p>Anthropic. Building with large language models as a developer, not just prompting them.</p>
+        </div>
+        <span class="issuer">Anthropic</span>
+      </div>
+      <div class="cert">
+        <div class="when">May 2026</div>
+        <div>
+          <h3>IBM Generative &amp; Agentic AI Foundation</h3>
+          <p>IBM. Generative and agentic AI fundamentals, taken soon after joining.</p>
+        </div>
+        <span class="issuer">IBM</span>
+      </div>
+      <div class="cert">
+        <div class="when">2026</div>
+        <div>
+          <h3>Oracle Process Cloud</h3>
+          <p>The workflow side of Fusion PaaS, and the platform behind the approval workflow I built at IBM.</p>
+        </div>
+        <span class="issuer">Oracle</span>
+      </div>
+      <div class="cert">
+        <div class="when">Jan 2025</div>
+        <div>
+          <h3>Generative AI with Large Language Models</h3>
+          <p>DeepLearning.AI with AWS. How LLMs are trained, fine-tuned and deployed, which fed straight into the legal summarisation work.</p>
+        </div>
+        <span class="issuer">DeepLearning.AI</span>
+      </div>
+      <div class="cert">
+        <div class="when">Mar 2024</div>
+        <div>
+          <h3>Applied Machine Learning in Python</h3>
+          <p>University of Michigan. The applied ML grounding under the kidney disease and loan default projects.</p>
+        </div>
+        <span class="issuer">Michigan</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="background" aria-label="Background">
+    <div class="sec-grid">
+      <div class="sec-label"><span class="no">04</span>Background</div>
+    </div>
+
+    <div class="role">
+      <div class="when">Apr 2026 – Present<br>Bengaluru, IN</div>
+      <div>
+        <h3>Associate System Engineer, <span class="org">IBM</span></h3>
+        <p>Application Developer on Oracle Technical Fusion PaaS. Fusion HCM reports, Integration Cloud and REST automations, Process Cloud workflows and HCM Data Loads.</p>
+      </div>
+    </div>
+    <div class="role">
+      <div class="when">Oct 2025 – Mar 2026</div>
+      <div>
+        <h3>Software Development Faculty Trainee, <span class="org">NxtWave</span></h3>
+        <p>Teaching software development. Explaining things clearly to other people turned out to be excellent training for writing documentation and design notes nobody dreads.</p>
+      </div>
+    </div>
+    <div class="role">
+      <div class="when">Apr – Jul 2024</div>
+      <div>
+        <h3>Data Science Intern, <span class="org">State Bank of India</span></h3>
+        <p>Education-loan default prediction models, with precision as the metric that mattered.</p>
+      </div>
+    </div>
+    <div class="role">
+      <div class="when">2020 – 2025<br>Bhopal, IN</div>
+      <div>
+        <h3>Integrated MTech, Computer Science, <span class="org">VIT Bhopal</span></h3>
+        <p>Specialisation in Computational and Data Science. CGPA 8.48.</p>
+      </div>
+    </div>
+
+    <div class="skills">
+      <div class="skill">
+        <div class="lab">Oracle &amp; enterprise</div>
+        <p>Oracle Fusion HCM, Integration Cloud, BI Publisher, Process Cloud, VBCS, HCM Data Loads, Fusion AI Agent Studio</p>
+      </div>
+      <div class="skill">
+        <div class="lab">Data &amp; AI</div>
+        <p>Machine learning, Transformers &amp; fine-tuning, NLP, XGBoost &amp; CatBoost, Model evaluation, Feature engineering, Generative &amp; agentic AI</p>
+      </div>
+      <div class="skill">
+        <div class="lab">Building blocks</div>
+        <p>Python, SQL, PL/SQL, REST APIs, C++</p>
+      </div>
+      <div class="skill">
+        <div class="lab">Also in the toolbox</div>
+        <p>HTML, CSS, JavaScript, Tableau, Power BI, Git, AWS</p>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="foot">
+<div class="contact" id="contact">
   <div class="wrap">
-    <span>&copy; <span id="year">2026</span> Shreyash Jaiswal</span>
-    <span>Plain HTML &amp; CSS · hosted on GitHub Pages</span>
+    <h2>Say<br>Hello.</h2>
+    <p class="sub">Always up for connecting with people around the world who work on enterprise systems, data and AI. Or just a good conversation about any of it. Email is the quickest way to reach me.</p>
+    <div class="email-row">
+      <a class="email-big" href="mailto:shreyashjais2002@gmail.com">shreyashjais2002@gmail.com</a>
+      <button class="copy-btn" type="button" id="copy-email">Copy email</button>
+    </div>
+    <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/shreyashjais02" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/shreyjais02" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
   </div>
+</div>
+
+<footer class="wrap">
+  <span>© 2026 Shreyash Jaiswal · Bengaluru, India</span>
 </footer>
 
-<script src="assets/main.js" defer></script>
+<script>
+(function(){
+  var note = document.getElementById('copy-note');
+  document.getElementById('copy-email').addEventListener('click', function(){
+    var email = 'shreyashjais2002@gmail.com';
+    function done(){ note.textContent = 'Copied. Talk soon.'; }
+    function fail(){ note.textContent = 'My email is ' + email; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done, fail);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = email; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? done() : fail(); } catch(err){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+
+})();
+</script>
 </body>
 </html>
